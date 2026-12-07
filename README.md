@@ -1,6 +1,6 @@
-# Loan EMI Calculator
+# EMI Calculator
 
-A small React + TypeScript web app that calculates monthly EMI and total interest from loan amount, annual interest rate, and tenure.
+A small React + TypeScript app that calculates monthly EMI and total interest from loan amount, annual interest rate, and tenure.
 
 ## Features
 

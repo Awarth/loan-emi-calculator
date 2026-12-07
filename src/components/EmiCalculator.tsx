@@ -86,13 +86,13 @@ export function EmiCalculator() {
   }
 
   return (
-    <section className="emi-calculator" aria-labelledby="emi-title">
-      <header className="emi-header">
-        <h1 id="emi-title">Loan EMI Calculator</h1>
-        <p>Enter loan details to see your monthly EMI and total interest.</p>
+    <section className="calculator" aria-labelledby="emi-title">
+      <header className="calculator-header">
+        <h1 id="emi-title">EMI Calculator</h1>
+        <p>Estimate your monthly payment from amount, rate, and tenure.</p>
       </header>
 
-      <form className="emi-form" onSubmit={(e) => e.preventDefault()} noValidate>
+      <form className="calculator-form" onSubmit={(e) => e.preventDefault()} noValidate>
         <div className="field">
           <label htmlFor="loan-amount">Loan amount (₹)</label>
           <input
@@ -101,7 +101,7 @@ export function EmiCalculator() {
             inputMode="decimal"
             min="0"
             step="any"
-            placeholder="e.g. 500000"
+            placeholder="5,00,000"
             value={amount}
             onChange={onAmountChange}
             onBlur={() => markTouched('amount')}
@@ -116,14 +116,14 @@ export function EmiCalculator() {
         </div>
 
         <div className="field">
-          <label htmlFor="interest-rate">Annual interest rate (%)</label>
+          <label htmlFor="interest-rate">Interest rate (% p.a.)</label>
           <input
             id="interest-rate"
             type="number"
             inputMode="decimal"
             min="0"
             step="any"
-            placeholder="e.g. 8.5"
+            placeholder="8.5"
             value={rate}
             onChange={onRateChange}
             onBlur={() => markTouched('rate')}
@@ -145,7 +145,7 @@ export function EmiCalculator() {
             inputMode="numeric"
             min="1"
             step="1"
-            placeholder="e.g. 60"
+            placeholder="60"
             value={tenure}
             onChange={onTenureChange}
             onBlur={() => markTouched('tenure')}
@@ -160,29 +160,31 @@ export function EmiCalculator() {
         </div>
       </form>
 
-      <div className="emi-results" aria-live="polite">
+      <div className="calculator-results" aria-live="polite">
         {result ? (
-          <>
-            <div className="result-item">
+          <div key={`${amount}-${rate}-${tenure}`} className="results-panel">
+            <div className="result-primary">
               <span className="result-label">Monthly EMI</span>
               <span className="result-value">{formatCurrency(result.monthlyEmi)}</span>
             </div>
-            <div className="result-item">
-              <span className="result-label">Total interest</span>
-              <span className="result-value">
-                {formatCurrency(result.totalInterest)}
-              </span>
+            <div className="result-secondary">
+              <div>
+                <span className="result-label">Total interest</span>
+                <span className="result-value-sm">
+                  {formatCurrency(result.totalInterest)}
+                </span>
+              </div>
+              <div>
+                <span className="result-label">Total payment</span>
+                <span className="result-value-sm">
+                  {formatCurrency(result.totalPayment)}
+                </span>
+              </div>
             </div>
-            <div className="result-item">
-              <span className="result-label">Total payment</span>
-              <span className="result-value">
-                {formatCurrency(result.totalPayment)}
-              </span>
-            </div>
-          </>
+          </div>
         ) : (
           <p className="results-placeholder">
-            Fill in valid loan details to see EMI and interest.
+            Enter valid details to see your EMI.
           </p>
         )}
       </div>
